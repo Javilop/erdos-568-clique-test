@@ -1,0 +1,681 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{15334B}
+\definecolor{teal}{HTML}{006862}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={A four-thirds clique test for Ramsey size linearity},pdfauthor={Javi Lopez}}
+\newcommand{\repo}{https://github.com/Javilop/erdos-568-clique-test}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{teal}ERD\H OS\enspace 568\quad / \quad RAMSEY SIZE LINEARITY}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}A four-thirds clique test}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Javi Lopez\qquad\href{\repo}{\color{teal}Paper, source and checks on GitHub}}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\setlength{\emergencystretch}{1.2em}
+\allowdisplaybreaks[1]
+\linespread{1.06}\setlength{\parskip}{2pt plus 1pt}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} A four-thirds clique test\\[3pt]
+for Ramsey size linearity\par}
+\medskip
+{\large Javi Lopez}\qquad 23 December 2026\\[3pt]
+{\small\href{\repo}{github.com/Javilop/erdos-568-clique-test}}
+\end{center}
+\begin{abstract}
+Let \(G\) be a fixed graph with \(R(G,K_t)\le t^{4/3+o(1)}\).
+We prove that \(R(G,H)=O_G(m)\) for every graph \(H\) with
+\(m\ge1\) edges and no isolated vertices. The key estimate is that
+a \(G\)-free graph on \(n\) vertices of maximum degree \(d\) has
+\(O_G(nd^{9/5})\) triangles. We use a vertex order obtained by discharging
+to embed \(G\) if too many common neighbourhoods contain many edges.
+For bipartite \(G\) the exponent in the clique hypothesis can be raised
+to \(1.3869\). These results give sufficient conditions for the conclusion
+in Erd\H{o}s problem~568.
+\end{abstract}
+
+\section{The clique test}
+
+All graphs are finite, simple and undirected. Copies need not be induced.
+Write \(R(G,H)\) for the least order of a complete graph in which every
+red-blue colouring contains a red \(G\) or a blue \(H\).
+A fixed graph \(G\) is \emph{Ramsey size linear} if
+\[
+  R(G,H)\le C_G m
+\]
+for every graph \(H\) with \(m\ge1\) edges and no isolated vertices.
+
+The problem of Erd\H{o}s, Faudree, Rousseau and Schelp
+\cite{efrs,problem568} asks whether linear growth against trees and
+quadratic growth against cliques suffice for this conclusion.
+The tree condition holds for every fixed \(G\), as noted in
+\cite{davisreductions}. Indeed, put \(h=|V(G)|\). A blue subgraph
+of minimum degree at least \(n-1\) contains every tree on \(n\)
+vertices by greedy embedding. Otherwise, for \(n\ge2\), successive
+deletion of vertices of blue degree at most \(n-2\) gives a proper
+colouring of the blue graph with \(n-1\) vertex colours in reverse order. On more than
+\((h-1)(n-1)\) vertices one colour class contains a red \(K_h\).
+
+\begin{theorem}\label{thm:cliquetest}
+Let \(G\) be fixed. Each of the following conditions implies that
+\(G\) is Ramsey size linear.
+\begin{enumerate}
+\item \(R(G,K_t)\le t^{4/3+o(1)}\) as \(t\to\infty\).
+\item \(G\) is bipartite and \(R(G,K_t)=O(t^{1+\rho})\) for some
+\(0<\rho<\rho_{\rm b}\), where \(\rho_{\rm b}\) is the positive root of
+\[
+             1-\rho-\rho^2-8\rho^3=0.
+\]
+\end{enumerate}
+In particular the first condition includes \(O(t^{4/3})\), and the
+second includes \(O(t^{1.3869})\) for bipartite \(G\).
+\end{theorem}
+
+The exponent in either condition concerns the clique test. The bound
+for a graph with \(m\) edges is linear in \(m\). These hypotheses are
+stronger than the quadratic hypothesis in Problem~568.
+
+Davis \cite{davisnested} proved size linearity under a clique test
+with exponent \(5/4\) and an explicit subpower factor. We use the restriction
+argument and the descending degree order from that work. The new
+starting point for the general case is a bound on the number of
+triangles in a \(G\)-free graph in terms of its maximum degree.
+It supplies either a sparse graph on a constant fraction of the
+vertices or a neighbourhood in which to embed the high-degree part
+of the target. In both cases a bounded number of subsequent
+restrictions suffices.
+
+\section{Consequences of the clique hypothesis}
+
+We may assume that \(G\) has at least one edge. The case of an
+edgeless \(G\) follows immediately from its fixed order. We use a
+local-lemma lower bound of Spencer~\cite{spencer}, also applied in
+\cite{davisreductions}. We include the argument to track the exponent
+at equality.
+
+\begin{lemma}\label{lem:twodensity}
+If \(R(G,K_t)\le t^{r+o(1)}\) with \(r\ge1\), every subgraph
+\(J\subseteq G\) of order \(v\ge3\) and size \(e\) satisfies
+\(e-1\le r(v-2)\).
+\end{lemma}
+
+\begin{proof}
+Suppose instead that \(r<r'<(e-1)/(v-2)\). On
+\(n=\lfloor t^{r'}\rfloor\) vertices colour each pair red independently
+with probability \(p=L\log t/t\), where \(L>8r'+16\) is fixed.
+Take as bad events each labelled red copy of \(J\) and each
+blue \(t\)-set. Give these events respective weights
+\[
+       2p^e,\qquad \exp(-pt^2/4).
+\]
+Join events that use a common pair variable. The total weight of
+events using any given pair is at most
+\[
+  O_J(n^{v-2}p^e)+n^t\exp(-pt^2/4)=o(p),
+\]
+since \(r'(v-2)<e-1\). All weights are less than \(1/2\) for large
+\(t\). For any event the product of one minus the weights of its
+neighbours is at least the exponential of minus twice their total
+weight. It is therefore \(1-o(1)\) or larger for a copy event, and
+at least \(\exp(-o(pt^2))\) for a blue set. Multiplying by the
+event's own weight gives an upper bound on its probability, which
+is \(p^e\) or at most \(\exp(-p\binom t2)\), respectively.
+
+For completeness, these product inequalities imply positive
+probability of avoiding all events. Induct on the size of a set
+of other events conditioned to be absent. For an event \(E\),
+first condition on absence of its non-neighbours in the set.
+This does not change its probability. Further conditioning on
+absence of the neighbours increases the upper bound by at most
+the reciprocal of the product of one minus their weights, by the
+chain rule and induction. The resulting conditional probability
+is at most the weight of \(E\). All conditioning events have
+positive probability by the same chain rule. Thus a colouring
+exists without a red \(J\) or blue \(K_t\), contradicting
+\(R(G,K_t)\le t^{r+o(1)}\).
+\end{proof}
+
+In the first case of Theorem~\ref{thm:cliquetest}, the lemma gives
+\(3e\le4v-5\) for every \(v\ge3\). In particular \(G\) has no
+\(4\)-cycle, and \(4|S|-3e(G[S])>0\) for every nonempty vertex set
+\(S\), including those of size one or two.
+
+\begin{lemma}\label{lem:ordering}
+Suppose the vertices of a graph \(J\) are partitioned into free
+vertices \(U\) and restricted vertices \(R\), and every nonempty set
+\(S\) has positive potential
+\[
+     \phi(S)=4|U\cap S|+3|R\cap S|-3e(J[S]).
+\]
+There are a proper colouring with classes \(A,B,C\) and a vertex
+order such that \(A\subseteq U\), each vertex of \(A\) has at most
+three earlier neighbours, and every other vertex has at most one.
+\end{lemma}
+
+\begin{proof}
+The use of restrictions and potentials is motivated by the assigned
+graph method of Brandt et al.~\cite{brandt}. Take a counterexample
+of minimum order among all assignments. Its minimum degree is at
+least two, since after deleting a vertex of degree at most one we
+can append it in \(B\) or \(C\).
+
+Call a nonempty set tight if its potential is one. For each free
+vertex \(v\) of degree two or three, delete \(v\) and make all its
+neighbours restricted. If all potentials remain positive, minimality
+gives the required order upon appending \(v\) in \(A\). Thus some
+nonempty set \(S\) in the remainder loses positivity. Write \(j\)
+for its number of neighbours of \(v\). Its original potential was
+at least \(3j-3\) by considering \(S\cup\{v\}\), and it loses at most
+\(j\). For \(j\ge2\) it would remain positive. Hence \(j=1\),
+and \(S\) was tight with its unique neighbour \(w\) of \(v\) free.
+Draw one arrow \(v\to w\) using such a witness.
+
+For sets \(S,T\) the exact identity
+\[
+  \phi(S)+\phi(T)=\phi(S\cup T)+\phi(S\cap T)
+       +3e_J(S\setminus T,T\setminus S)
+\]
+holds, where the last edge count is between the indicated sets.
+Thus two intersecting tight sets have tight intersection.
+
+For every arrow \(v\to w\), choose the tight witness used to
+draw it. For each target \(w\) let \(S_w\) be the intersection
+of its witnesses. The set \(S_w\) is tight, contains \(w\)
+and excludes every source pointing to \(w\). The free singleton
+has potential four, so \(S_w\setminus\{w\}\) is nonempty and has
+potential \(1-4+3|N_J(w)\cap S_w|\ge1\). Thus at least two
+neighbours of any target lie inside its intersection and cannot
+point to it.
+
+Give every free vertex of degree \(d\) initial charge \(8-3d\),
+and every restricted vertex charge \(6-3d\). Along each arrow,
+send two units if its source has degree two and one unit if its
+source has degree three. A free vertex receives at most \(2(d-2)\)
+units by the intersection argument and the minimum degree bound.
+Its initial charge plus receipts is at most \(4-d\), and if \(d\)
+is two or three it sends exactly \(4-d\) units. Restricted vertices
+receive nothing and start nonpositive. This leaves every balance
+nonpositive, contradicting the total \(2\phi(V(J))>0\).
+\end{proof}
+
+\section{A local triangle bound}
+
+For a graph \(F\) write \(N_F(X)\) for the vertices adjacent to
+every member of \(X\), with \(N_F(\varnothing)=V(F)\). Denote the
+neighbourhood of one vertex by \(N_F(x)\), and let
+\(q(a,x)=|N_F(a)\cap N_F(x)|\). All host graphs here are red graphs.
+
+\begin{lemma}\label{lem:triangles}
+Suppose \(G\) has no \(4\)-cycle and admits the colouring and order
+of Lemma~\ref{lem:ordering}. If \(F\) is \(G\)-free on \(n\)
+vertices with maximum degree at most \(d\), where \(d\ge1\), the
+number \(T\) of ordered triangles in \(F\) satisfies
+\[
+                         T=O_h(n d^{9/5}).
+\]
+\end{lemma}
+
+\begin{proof}
+Assume \(T>0\) and put \(\delta=T/(nd^2)\).
+For every ordered pair \(a,b\), allowing \(a=b\), form
+\(Y^0_{ab}=N_F(a)\cap N_F(b)\). Let \(\vec E(F)\) contain both
+orientations of every edge. Counting the two seeds of an ordered
+edge and applying Cauchy--Schwarz gives
+\begin{align}
+  \sum_{a,b} 2e(F[Y^0_{ab}])
+   &=\sum_{(x,y)\in\vec E(F)} q(x,y)^2
+     \ \ge\ \frac{T^2}{nd}=nd^3\delta^2, \label{eq:seed-count}\\
+  \sum_{a,b}|Y^0_{ab}|&=\sum_x \deg_F(x)^2\le nd^2. \label{eq:seed-size}
+\end{align}
+We bound the first sum by successively deleting vertices inside
+each seed pair's common neighbourhood. Use the same real threshold
+\[
+               M=\max\{100h^2,\,16\sqrt{hd},\,(\delta d^2)^{1/3}\}
+\]
+for all pairs.
+
+\paragraph{The marking rule.}
+At any stage let \(Y\) denote the remaining subset of \(Y^0_{ab}\).
+For every nonempty \(X\subseteq Y\) of size at most three use
+\(D_X=N_F(X)\), taken in the original host. Call \(X\) primitive
+at this stage if for some \(U\subseteq Y\) with \(|U|\le M/8\),
+\begin{equation}\label{eq:primitive}
+  \big|\{v\in D_X: |N_F(v)\cap(Y\setminus U)|\ge 2h\}\big|<h .
+\end{equation}
+Process the sets in decreasing size. Mark all primitive sets.
+Also mark a set \(X\) of size one or two if there are at least
+\(M/(8h)\) different \(z\in Y\setminus X\) with \(X\cup\{z\}\)
+marked. Delete a vertex of degree less than \(M\) in \(F[Y]\) if
+one exists. Otherwise delete a vertex whose singleton is marked
+if one exists. Recompute the marks after each deletion.
+
+\paragraph{A nonempty stopping set would embed \(G\).}
+Suppose the procedure stops with \(Y\ne\varnothing\).
+Vertices of \(B\cup C\) will receive images in \(Y\), while vertices
+of \(A\) may use all of \(F\). In the given order, move each vertex
+of \(B\cup C\) with an earlier neighbour in \(A\) immediately after
+that neighbour, grouping the vertices with the same parent into
+one batch. This preserves the order on every edge. Indeed, each
+moved vertex has its parent as its sole earlier neighbour.
+Two moved vertices cannot be adjacent, because the later of them
+would then have another earlier neighbour. The order of all other
+vertices is unchanged.
+
+Maintain the following condition for each unembedded vertex in \(A\).
+The images of its already embedded neighbours form either the empty
+set or an unmarked set \(X\). If an incoming image is to extend such
+an \(X\), there are fewer than \(M/(8h)\) forbidden extensions
+among unused points of \(Y\). For \(X=\varnothing\) this follows
+from the absence of marked singletons. Otherwise \(|X|\le2\) before
+the extension, and the bound follows from the marking rule.
+
+At a vertex of \(B\cup C\) outside a batch, avoid the union of
+these forbidden extensions for all its future neighbours in \(A\).
+There are at most \(M/8\) vertices to avoid, in addition to the
+fewer than \(h\) used images. The vertex has at most one earlier
+neighbour and that neighbour, if present, has image in \(Y\).
+The minimum degree in \(F[Y]\) is at least \(M\), so a valid image
+exists.
+
+At a vertex of \(A\), let \(X\) be the set of its predecessor images.
+If it is empty, temporarily use any singleton of \(Y\) as \(X\).
+Form \(U\) from all forbidden extensions for future vertices in \(A\)
+that will receive an earlier neighbour from this batch. Each such
+vertex sees at most one batch member, since two would give a
+\(4\)-cycle with the current parent. Thus \(|U|\le M/8\).
+The set \(X\) is unmarked and hence not primitive. At least \(h\)
+vertices of \(D_X\) each have at least \(2h\) neighbours in
+\(Y\setminus U\). Use one previously unused such vertex for the
+parent and distinct unused neighbours there for the whole batch.
+The choices maintain the condition, and they respect every edge
+whose endpoints are now embedded. This completes a copy of \(G\),
+a contradiction. The deletion process therefore exhausts every
+\(Y^0_{ab}\).
+
+\paragraph{Charging deletions.}
+Charge each deletion twice the current degree of its vertex.
+Thus each ordered edge in~\eqref{eq:seed-count} is charged once
+for its seed pair. By~\eqref{eq:seed-size}, all deletions of
+degree below \(M\) together cost at most \(2Mnd^2\).
+
+At a deletion of \(x\) of degree \(l\ge M\), its singleton is
+marked. For some \(j\in\{1,2,3\}\) there are
+\(\Omega_h(M^{j-1})\) distinct primitive \(j\)-sets containing \(x\)
+at this stage. Indeed, start with the singleton and at every
+nonprimitive marked set branch to all marked one-point extensions,
+stopping a path as soon as its last set is primitive. Give a leaf
+of size \(j\) weight \((M/(8h))^{1-j}\). The total leaf weight is
+at least one since each branching has at least \(M/(8h)\) children.
+Some size accounts for at least one third of the weight and each
+set of that size occurs on at most \((j-1)!\) paths. Split the
+charge equally among the distinct primitive sets of this size.
+Each receives \(O_h(l/M^{j-1})\).
+
+\paragraph{Packing incidences across second seeds.}
+Fix \(a,x,X\) with \(x\in X\subseteq N_F(a)\) and \(|X|=j\).
+Consider the second seeds \(b\) for which the deletion of \(x\)
+charges \(X\). For each \(b\) there is just one such deletion.
+Write \(Y_b\) for the remaining set at that time, \(l_b\) for the
+degree of \(x\) in it, and \(U_b\) for one witness
+to~\eqref{eq:primitive}. Put
+\[
+      Z_b=N_F(x)\cap (Y_b\setminus U_b).
+\]
+Then \(|Z_b|\ge 7l_b/8\ge 7M/8\), and all \(Z_b\) lie in the same
+set of size \(q=q(a,x)\). Join two different seeds \(b,c\) if
+\(|Z_b\cap Z_c|\ge 2h\). Since \(X\subseteq Y_c\), the vertex \(c\)
+belongs to \(D_X\). Moreover \(Z_c\subseteq N_F(c)\).
+Thus \(c\) is among the fewer than \(h\) exceptional vertices
+in~\eqref{eq:primitive} for \(b\). The graph on these seeds has
+maximum degree less than \(h\), so it has a proper colouring with
+at most \(h\) colours.
+
+Within one colour class of \(r\) seeds put \(L=\sum_b |Z_b|\).
+Applying Cauchy--Schwarz to the multiplicities of the \(q\) points
+and counting pairwise intersections gives
+\[
+ L^2\le q\left(L+2hr^2\right)
+ \le qL+2hd\left(\frac{8L}{7M}\right)^2
+ \le qL+\frac12 L^2 .
+\]
+Here \(q\le d\) and \(M\ge16\sqrt{hd}\). It follows that \(L\le2q\).
+Summing over the colours gives \(\sum_b l_b\le 16hq/7\).
+
+For each oriented edge \(ax\) there are at most \(d^{j-1}\) choices
+for \(X\) of size \(j\). Since
+\(\sum_{(a,x)\in\vec E(F)}q(a,x)=T\), all marked deletions of degree
+at least \(M\) together cost
+\[
+       O_h\left(T\sum_{j=1}^3(d/M)^{j-1}\right)
+       =O_h(Td^2/M^2)
+\]
+when \(M\le d\). For \(M>d\) there are no such deletions.
+Combining the two costs with~\eqref{eq:seed-count} yields
+\[
+  \delta^2\ll_h M/d+\delta d/M^2\ll M/d
+   \ll_h d^{-1/2}+\delta^{1/3}d^{-1/3}.
+\]
+Using either term on the right gives \(\delta\ll_h d^{-1/5}\),
+as claimed.
+\end{proof}
+
+\section{Restriction and embedding by degree}
+
+We give the power-law form of the one-set restriction in
+Davis~\cite[Section~1]{davisnested}, which uses the type of
+independent-set encoding discussed there in connection with
+Demin~\cite{demin}. Constants below may depend on the fixed clique
+bound \(R(G,K_t)\le C t^{1+\rho}\), valid for all integers \(t\ge1\)
+after increasing \(C\ge1\). We take \(\rho>0\).
+
+\begin{lemma}\label{lem:restriction}
+For every sufficiently large integer \(D\), every nonempty
+\(G\)-free graph \(F\) of order \(n\) has a nonempty vertex set
+\(W\) with
+\[
+ |W|\ge\frac{n}{32C k^\rho},\qquad
+ \Delta(F[W])<\frac{|W|}{2D},\qquad
+ k=\lceil D(\log D)^3\rceil .
+\]
+\end{lemma}
+
+\begin{proof}
+Put \(B=Ck^\rho\) and \(L=\lceil kB\rceil\).
+If \(n<L\), take an independent set of size
+\(t=\lfloor n/B\rfloor\) when this is positive, since \(t\le k\)
+and \(Ct^{1+\rho}\le tB\le n\). Otherwise use a singleton.
+Either choice suffices.
+
+Suppose \(n\ge L\). Each \(L\)-set contains an independent \(k\)-set,
+so counting inclusions gives at least
+\(\binom nk/\binom Lk\ge(n/L)^k\) independent \(k\)-sets.
+Assume the conclusion fails. For each independent \(k\)-set \(I\)
+start with all vertices. While more than \(n/(32B)\) remain,
+query a vertex of maximum degree in the remaining graph, breaking
+ties by a fixed order. If it is outside \(I\), discard it alone.
+Otherwise record it and discard it together with all its current
+neighbours. By the assumed failure every recording reduces the
+current size by a factor at most \(1-1/(2D)\). Hence there are at
+most \(f=\lceil2D\log(32B)\rceil+1\) recordings.
+
+The set of recorded vertices determines the final remaining set,
+since the queries can be replayed testing membership in the record.
+No unrecorded member of \(I\) was discarded. Since \(f\le k/2\)
+for large \(D\), the number of possibilities for \(I\) is at most
+\[
+ \sum_{i=0}^f \binom ni
+       \binom{\lfloor n/(32B)\rfloor}{k-i}
+ \le \sum_{i=0}^f n^i
+       \left(\frac{2\mathrm e n}{32Bk}\right)^{k-i}.
+\]
+Divide by \((n/L)^k\). As \(L\le2Bk\), the ratio is at most
+\((f+1)L^f(\mathrm e/8)^{k-f}=o(1)\), using
+\(f\log L=O(D(\log D)^2)=o(k)\). This contradicts the lower count.
+\end{proof}
+
+We use the restriction inside a starting set \(S_0\) that
+already has a relative maximum degree bound. Let \(N=256m\) and
+let \(F\) be a \(G\)-free red graph on \(N\) vertices. Every
+missing pair of distinct vertices is blue. Write \(H\) for the
+target, with \(m\) edges and no isolated vertices. We assume \(m\)
+sufficiently large throughout the embedding. Bounded \(m\) can be
+handled by increasing the final constant, since \(|V(H)|\le2m\)
+and all finite Ramsey numbers are finite.
+
+\begin{lemma}\label{lem:scales}
+Suppose \(c>0\), \(s_0\ge0\), and
+\(0<x_0<x_1<\cdots<x_J<1\) are fixed, and
+\[
+   |S_0|\ge cN^{1-s_0},\qquad
+   \Delta(F[S_0])\le\frac{|S_0|}{2N^{x_0}} .
+\]
+Put \(s_j=s_{j-1}+\rho x_j\) for \(1\le j\le J\). Assume
+\begin{equation}\label{eq:schedule}
+   s_j<x_{j-1}\quad(1\le j\le J),\qquad
+   (1+\rho)(1-x_J)<1-s_J .
+\end{equation}
+For every \(Q\subseteq V(H)\) with \(|Q|\le|S_0|/4\), the blue
+graph on \(S_0\) contains a copy of \(H[Q]\).
+\end{lemma}
+
+\begin{proof}
+For \(1\le j\le J\) apply Lemma~\ref{lem:restriction} inside
+\(S_{j-1}\) with \(D=\lceil N^{x_j}\rceil\), obtaining \(S_j\).
+Since \(J\) is fixed, the constant and logarithmic factors give
+\[
+    |S_j|\ge N^{1-s_j-o(1)},\qquad
+    \Delta(F[S_j])\le |S_j|/(2N^{x_j}).
+\]
+Use the degrees in \(H\), even when embedding only \(H[Q]\).
+Embed first all vertices in \(Q\) of degree greater than \(N^{x_J}\)
+in a red-independent set in \(S_J\). There are at most
+\(2m/N^{x_J}\) of them. The clique bound supplies enough space
+because
+\(C\lceil2m/N^{x_J}\rceil^{1+\rho}=o(|S_J|)\).
+
+Next take the bands \(N^{x_{j-1}}<\deg_H(v)\le N^{x_j}\)
+in decreasing order of \(j\), using \(S_j\) for that band.
+All earlier images lie there by nesting. Their number is at most
+\(2m/N^{x_{j-1}}=o(|S_j|)\) by~\eqref{eq:schedule}. Red
+neighbours of the images of earlier neighbours of \(v\) exclude
+at most \(|S_j|/2\) more vertices, so a valid unused image exists.
+Finally embed all remaining vertices of \(Q\) in \(S_0\). At most
+\(|S_0|/4\) vertices are used and at most \(|S_0|/2\) are excluded
+by red edges at each step.
+\end{proof}
+
+\section{The exponent 4/3}
+
+Assume the first hypothesis of Theorem~\ref{thm:cliquetest}.
+Lemma~\ref{lem:twodensity} and Lemma~\ref{lem:ordering} with every
+vertex initially free put \(G\) within Lemma~\ref{lem:triangles}.
+Set \(a=1/16\). Beginning with all \(N\) vertices, inspect the
+maximum degree \(d\) of the current red graph and a vertex \(v\)
+of that degree. Stop in either of the following situations.
+\begin{enumerate}
+\item[(i)] \(d\le N^{1-a}\).
+\item[(ii)] \(d>N^{1-a}\) and the red graph induced by the
+current neighbours of \(v\) has at most \(d^{9/5}(\log N)^2\) edges.
+\end{enumerate}
+Otherwise delete \(v\) and repeat.
+
+The process stops with at least \(N/2\) vertices. Indeed, if the
+first \(N/2\) inspections led to deletions, some dyadic range
+\(D\le d<2D\) would account for \(\Omega(N/\log N)\) of them.
+Each such deletion destroys more than \(D^{9/5}(\log N)^2\)
+distinct triangles containing the deleted vertex. No triangle
+can be counted twice, and they all existed just before the first
+deletion in this range. At that time the maximum degree was below
+\(2D\). Lemma~\ref{lem:triangles} bounds the number of triangles
+by \(O_h(ND^{9/5})\), giving a contradiction for large \(N\).
+
+In case (i) use the surviving vertices as \(S_0\) and take
+\(Q=V(H)\). We have \(|Q|\le2m\le|S_0|/4\). In case (ii) take
+for \(S_0\) those current neighbours of \(v\) of red degree
+at most \(4d^{4/5}(\log N)^2\) within that neighbourhood.
+By the degree sum \(|S_0|\ge d/2\). Put
+\[
+  L=\frac{N}{8d},\qquad Q=\{u\in V(H):\deg_H(u)>L\}.
+\]
+Then \(|Q|\le 2m/L=d/16\le |S_0|/4\).
+
+The two schedules for Lemma~\ref{lem:scales} are given below.
+Every terminating decimal denotes its exact rational value.
+\[
+\begin{array}{c|c|c|l}
+      &s_0&x_0& x_1,\ldots,x_J\\ \hline
+ \mathrm{(i)} &0 &0.062&0.184,\ 0.360,\ 0.530\\
+ \mathrm{(ii)}&1/16&0.184&0.360,\ 0.530
+\end{array}
+\]
+The starting degree condition holds in (i) since \(0.062<1/16\),
+and in (ii) since \(d^{1/5}>N^{3/16}\) and \(0.184<3/16\).
+In both cases we can take \(c=1/2\).
+At \(\rho=1/3\), the first loss in (i) is
+\(0.184/3<0.062\). At the next two scales the larger cumulative
+losses, both in (ii), satisfy
+\[
+   1/16+0.360/3=0.1825<0.184,\qquad
+   0.1825+0.530/3<0.360 .
+\]
+The terminal inequality holds because
+\((4/3)(1-0.530)<0.640\).
+All inequalities remain strict at \(\rho=167/500>1/3\),
+as one checks by substitution. The original clique hypothesis
+supplies \(R(G,K_t)\le Ct^{1+\rho}\) for that choice.
+
+Lemma~\ref{lem:scales} embeds \(H[Q]\) into blue in \(S_0\).
+In (i) this finishes the embedding. In (ii) return to the whole
+surviving red graph, still of maximum degree \(d\). At every
+remaining step at most \(Ld=N/8\) vertices are excluded by red
+edges and at most \(2m=N/128\) are used. Since at least \(N/2\)
+vertices survive, the embedding extends to all of \(H\).
+
+\section{The bipartite case}
+
+We give the needed instance of the extremal bound of Alon,
+Krivelevich and Sudakov~\cite[Theorem~3.5]{aks}.
+
+\begin{lemma}\label{lem:bipex}
+If \(G\) is bipartite and has a vertex order with at most two
+earlier neighbours per vertex, every \(G\)-free graph \(F\) of
+order \(n\) has \(O_h(n^{2-1/8})\) edges.
+\end{lemma}
+
+\begin{proof}
+Put \(p=2e(F)/n^2\), assuming \(n>0\). For an ordered four-tuple
+\(\mathbf x\) of vertices let \(C(\mathbf x)\) be its common
+neighbourhood. Count pairs \((\mathbf x,\mathbf y)\) of such
+tuples with all cross edges present, allowing repetitions within
+each tuple. By two applications of the power mean inequality,
+their number \(D\) satisfies
+\[
+  D=\sum_{\mathbf x}|C(\mathbf x)|^4
+   \ge n^4\left(n^{-4}\sum_{v\in V(F)}\deg_F(v)^4\right)^4
+   \ge n^8p^{16}.
+\]
+Here \(\sum_{\mathbf x}|C(\mathbf x)|=\sum_v\deg_F(v)^4\).
+
+For each pair use \(C(\mathbf y)\) and \(C(\mathbf x)\) as the
+two pools for the sides of \(G\). If on both sides every set of
+at most two vertices of the opposite pool has at least \(h\)
+common neighbours in the required pool, a greedy embedding in the
+given order succeeds. Include the empty set in this test and avoid
+all previous images. Thus there must be a failure on one side,
+say a set \(S\subseteq C(\mathbf x)\) of size at most two with
+\(|C(\mathbf y)\cap N_F(S)|<h\). Fix \(\mathbf y\) and \(S\).
+All four entries of \(\mathbf x\) lie in this last intersection.
+Counting both sides gives
+\[
+      D\le 2n^4(1+n+n^2)h^4 .
+\]
+Comparison gives \(p=O_h(n^{-1/8})\).
+\end{proof}
+
+Now assume the second hypothesis of Theorem~\ref{thm:cliquetest}.
+The defining polynomial of \(\rho_{\rm b}\) is strictly decreasing
+on the positive axis and changes sign between \(0.3869\) and
+\(0.387\). Increasing the exponent if necessary, take
+\(0.3869\le\rho<\rho_{\rm b}\).
+Since \(1+\rho<3/2\), Lemma~\ref{lem:twodensity} implies that
+every nonempty subgraph of \(G\) has average degree less than three.
+Successive deletion of vertices of degree at most two, read in
+reverse order, gives an order as in Lemma~\ref{lem:bipex}.
+
+In the red graph on \(N=256m\) vertices take \(S_0\) to be the
+vertices with degree at most twice the average degree. Then
+\(|S_0|\ge N/2\) and \(\Delta(F[S_0])=O_h(N^{7/8})\). Thus every
+fixed \(x_0<1/8\) satisfies the starting degree condition for
+large \(N\), with \(s_0=0\). To determine two further scales, start
+with the limiting values
+\[
+   x_0^*=\frac18,\qquad
+   x_1^*=\frac1{8\rho},\qquad
+   x_2^*=\frac{1-\rho}{8\rho^2}.
+\]
+They are strictly increasing and below one in the indicated range.
+The two cumulative losses are then \(x_0^*,x_1^*\), respectively,
+and the terminal surplus is
+\[
+   (1+\rho)x_2^* - x_1^*-\rho
+    =\frac{1-\rho-\rho^2-8\rho^3}{8\rho^2}>0 .
+\]
+For a sufficiently small fixed \(\varepsilon>0\) take
+\[
+   x_0=1/8-\varepsilon,\qquad
+   x_1=(x_0-\varepsilon)/\rho,\qquad
+   x_2=(x_1-\rho x_1-\varepsilon)/\rho .
+\]
+The losses are now \(x_0-\varepsilon\) and \(x_1-\varepsilon\).
+Continuity preserves the order of the scales and the terminal
+surplus, so all of~\eqref{eq:schedule} holds. Apply
+Lemma~\ref{lem:scales} with \(Q=V(H)\), since
+\(|V(H)|\le2m\le|S_0|/4\). This finishes the proof of
+Theorem~\ref{thm:cliquetest}.
+
+\section*{Proof and verification scope}
+The mathematical argument is given above. The
+\href{\repo}{GitHub repository} contains the article, its \LaTeX{}
+source, and reproducible checks for the numerical inequalities and
+finite examples. Lean verifies the assigned ordering lemma,
+its consequences from the induced edge bound, and the inequalities
+for the two scale schedules and the bipartite case. The local
+triangle bound, the probabilistic and extremal estimates, and
+the restriction and embedding arguments are proved in the text.
+
+\paragraph{Attribution.}
+Javi Lopez directed this work and used OpenAI Codex extensively for
+research, proof development, criticism, programming and writing.
+The degree-scale restriction and embedding method is due to
+Davis~\cite{davisnested}. The preceding sections specify the parts
+adapted from earlier work.
+\begin{thebibliography}{9}
+
+\bibitem{efrs}
+P.~Erd\H{o}s, R.~J.~Faudree, C.~C.~Rousseau and R.~H.~Schelp,
+\href{https://doi.org/10.1017/S096354830000078X}{Ramsey size linear graphs},
+\emph{Combinatorics, Probability and Computing} \textbf{2} (1993),
+389--399.
+
+\bibitem{problem568}
+T.~F.~Bloom (ed.),
+\href{https://www.erdosproblems.com/568}{Erd\H{o}s Problem 568},
+\emph{Erd\H{o}s Problems}. See also the
+\href{https://mathweb.ucsd.edu/~erdosproblems/erdos/newproblems/SizeRamseyLinearTree.html}{Chung--Graham problem collection}.
+
+\bibitem{davisreductions}
+C.~Davis,
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/ce148face2f09101d76c927307d9c69121647505/research/erdos-568-ramsey-size-linear/PROOF.md}{Erd\H{o}s Problem 568: elementary reductions},
+research notes, 2026.
+
+\bibitem{davisnested}
+C.~Davis, with OpenAI Codex,
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/ce148face2f09101d76c927307d9c69121647505/research/erdos-568-ramsey-size-linear/nested.md}{A clique test for Ramsey size linearity across all degree scales},
+12 December 2026.
+
+\bibitem{demin}
+D.~Demin,
+\href{https://doi.org/10.5281/zenodo.25081176}{Subquadratic bounds for Erd\H{o}s problem \#568, improved bounds for Erd\H{o}s problem \#567, and logarithmic savings in clique-graph Ramsey numbers},
+11 December 2026.
+
+\bibitem{brandt}
+A.~Brandt, M.~Ferrara, M.~Kumbhat, S.~Loeb, D.~Stolee and M.~Yancey,
+\href{https://arxiv.org/abs/1510.03381}{I,F-partitions of sparse graphs}, arXiv:1510.03381 (2015),
+Theorem~1.4 and Lemma~3.4.
+
+\bibitem{aks}
+N.~Alon, M.~Krivelevich and B.~Sudakov,
+\href{https://doi.org/10.1017/S0963548303005741}{Tur\'an numbers of bipartite graphs and related Ramsey-type questions},
+\emph{Combinatorics, Probability and Computing} \textbf{12} (2003),
+477--494.
+
+\bibitem{spencer}
+J.~Spencer,
+\href{https://doi.org/10.1016/0012-365X(77)90044-9}{Asymptotic lower bounds for Ramsey functions},
+\emph{Discrete Mathematics} \textbf{20} (1977), 69--76.
+\end{thebibliography}
+\end{document}
